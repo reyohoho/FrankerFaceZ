@@ -248,8 +248,12 @@ export default class Room {
 		if ( id && this.user_ids[id] )
 			user = this.user_ids[id];
 
-		else if ( login && this.users[login] && ! no_login )
-			user = this.users[login];
+		else if ( login && this.users[login] && ! no_login ) {
+			const candidate = this.users[login];
+			// A recycled login belongs to a different account. Keep its ID-bound badges with the old owner.
+			if ( ! id || ! candidate.id || candidate.id === id || error )
+				user = candidate;
+		}
 
 		if ( user && user.destroyed )
 			user = null;
