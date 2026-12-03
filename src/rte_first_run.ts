@@ -118,7 +118,7 @@ const DEFAULTS: DefaultEntry[] = [
 	{ key: 'addon.seventv_emotes.unlisted_emotes', value: true },
 
 	// FFZ-AP highlight sound
-	{ key: 'ffzap.core.enable_highlight_sound', value: true },
+	{ key: 'ffzap.core.enable_highlight_sound', value: false },
 	{ key: 'ffzap.core.highlight_sound_prevent_own_channel', value: true },
 
 	// Channel points & drops
