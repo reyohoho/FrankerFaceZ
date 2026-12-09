@@ -132,7 +132,10 @@ export default class Fine extends Module<'site.fine', FineEvents> {
 		return null;
 	}
 
-	getReactInstance(node: Node) {
+	getReactInstance(node?: Node | null) {
+		if ( ! node )
+			return null;
+
 		if ( ! this.accessor )
 			this.accessor = Fine.findAccessor(node);
 		if ( ! this.accessor )
