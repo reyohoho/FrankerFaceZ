@@ -156,19 +156,54 @@
 		xhr.open('GET', url, false);
 		xhr.overrideMimeType('text/javascript');
 		xhr.send();
+		if (xhr.status < 200 || xhr.status >= 300 || !xhr.responseText)
+			throw new Error(`Failed to fetch worker source (status ${xhr.status})`);
 		return xhr.responseText;
 	}
 
 	const OldWorker = window.Worker;
 
 	window.Worker = class PatchedWorker extends OldWorker {
-		constructor(twitchBlobUrl) {
-			// replaceAll is Chrome 85+; keep regex replace for older Chromium.
-			const workerString = readWorkerSource(String(twitchBlobUrl).replace(/'/g, '%27'));
-			const blobUrl = URL.createObjectURL(
-				new Blob([WORKER_PATCH + '\n' + workerString], {type: 'application/javascript'})
-			);
-			super(blobUrl);
+		constructor(twitchBlobUrl, options) {
+			if (options?.type === 'module') {
+				super(twitchBlobUrl, options);
+				return;
+			}
+			let patchedUrl, sourceUrl;
+			const revoke = () => {
+				if (patchedUrl) URL.revokeObjectURL(patchedUrl);
+				if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+			};
+			try {
+				const workerString = readWorkerSource(String(twitchBlobUrl).replace(/'/g, '%27'));
+				sourceUrl = URL.createObjectURL(
+					new Blob([WORKER_PATCH + '\n' + workerString], {type: 'application/javascript'})
+				);
+				// AdGuard Extra treats the first single-quoted string as the worker import URL.
+				patchedUrl = URL.createObjectURL(
+					new Blob([`importScripts('${sourceUrl}');`], {type: 'application/javascript'})
+				);
+			} catch (_) {
+				revoke();
+				patchedUrl = null;
+			}
+			try {
+				super(patchedUrl || twitchBlobUrl, options);
+			} catch (error) {
+				if (!patchedUrl) throw error;
+				revoke();
+				super(twitchBlobUrl, options);
+				return;
+			}
+			if (patchedUrl) {
+				this.addEventListener('message', revoke, {once: true});
+				this.addEventListener('error', revoke, {once: true});
+				const terminate = this.terminate;
+				this.terminate = function () {
+					revoke();
+					return terminate.call(this);
+				};
+			}
 		}
 	};
 })();
