@@ -8,4 +8,4 @@ export const DIRECT_IMAGE_URL = /^https?:\/\/[a-zA-Z0-9./\-_%@?&=:+~]+\.(?:jpg|j
 export const DIRECT_VIDEO_URL = /^https?:\/\/[a-zA-Z0-9./\-_%@?&=:+~]+\.(?:mp4|mov|webm)(?:\?[^#]*)?(?:#.*)?$/i;
 export const SEVENTV_EMOTE_URL = /^https?:\/\/7tv\.app\/emotes\/([a-zA-Z0-9]+)/i;
 export const IMGUR_URL = /^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]+)$/i;
-export const KAPPA_LOL_URL = /^https?:\/\/(?:[a-zA-Z0-9]+\.)?kappa\.lol\/([a-zA-Z0-9]+)/i;
+export const KAPPA_LOL_URL = /^https?:\/\/(?:[a-zA-Z0-9]+\.)?(?:kappa\.lol|kappalol\.com)\/[a-zA-Z0-9]+/i;

@@ -281,7 +281,7 @@ export default class Chat extends Module {
 				path: 'Chat > Appearance >> Rich Content',
 				title: 'Display inline previews for direct media links.',
 				description:
-					'Shows image/video previews for direct media URLs, 7TV emote links, Imgur, and kappa.lol links in chat. When **Display images in chat tooltips** (Chat › Tooltips) is enabled, this also toggles thumbnails in rich link previews and hover tooltips, using the RTE CDN proxy where needed.',
+					'Shows image/video previews for direct media URLs, 7TV emote links, Imgur, kappa.lol, and kappalol.com links in chat. When **Display images in chat tooltips** (Chat › Tooltips) is enabled, this also toggles thumbnails in rich link previews and hover tooltips, using the RTE CDN proxy where needed.',
 				component: 'setting-check-box'
 			}
 		});

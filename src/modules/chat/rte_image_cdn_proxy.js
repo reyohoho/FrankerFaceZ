@@ -1,13 +1,15 @@
 'use strict';
 
+import {KAPPA_LOL_URL} from './link_media_regex';
+
 // Same hotlink‑sensitive hosts as `reyohoho-twitch-extension/src/utils/link_preview.js`
-// (+ kappa.lol, which RTE always wraps when a CDN mirror is configured;
+// (+ kappa.lol and kappalol.com, which RTE always wraps when a CDN mirror is configured;
 // + i.imgur.com — direct CDN URLs with query params / webp often break as hotlinks in embeds).
-const NEED_PROXY_HOSTS = /(?:cdn\.discordapp\.com|media\.discordapp\.net|images-ext-\d+\.discordapp\.net|img\.youtube\.com|i\d*\.ytimg\.com|i\.ibb\.co|s\d+\.gifyu\.com|cdn\.7tv\.app|kappa\.lol|i\.imgur\.com)/i;
+const NEED_PROXY_HOSTS = /(?:cdn\.discordapp\.com|media\.discordapp\.net|images-ext-\d+\.discordapp\.net|img\.youtube\.com|i\d*\.ytimg\.com|i\.ibb\.co|s\d+\.gifyu\.com|cdn\.7tv\.app|i\.imgur\.com)/i;
 
 const ALREADY_RTE_MIRROR = /\.rte\.net\.ru/i;
 
-const RTE_IMAGE_CDN_BASE = 'http://cdn.rte.net.ru/';
+const RTE_IMAGE_CDN_BASE = 'https://cdn.rte.net.ru/';
 
 /**
  * Global tooltips (`tooltip.images`) must still be enabled; combined with this,
@@ -106,7 +108,7 @@ function findFirstImageUrl(node) {
 }
 
 /**
- * Rewrite image `src` to load via the public RTE CDN mirror (`http://cdn.rte.net.ru/<originalUrl>`).
+ * Rewrite image `src` to load via the public RTE CDN mirror (`https://cdn.rte.net.ru/<originalUrl>`).
  * Mirrors ReYohoho behaviour: prepend the proxy base so the path is `/https://…` or `/http://…`.
  *
  * @param {string|null|undefined} url
@@ -115,6 +117,8 @@ function findFirstImageUrl(node) {
 export function applyRteImageCdnProxy(url) {
 	if (typeof url !== 'string' || ! url.length )
 		return url;
+	if ( KAPPA_LOL_URL.test(url) )
+		return RTE_IMAGE_CDN_BASE + url;
 	if (ALREADY_RTE_MIRROR.test(url))
 		return url;
 	if ( ! NEED_PROXY_HOSTS.test(url) )

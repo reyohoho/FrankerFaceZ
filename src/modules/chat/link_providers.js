@@ -690,7 +690,7 @@ export const KappaLol = {
 			short: {
 				type: 'header',
 				image: {type: 'image', url: display_url, sfw: true, aspect: 16/9},
-				title: 'kappa.lol'
+				title: new URL(url).hostname
 			},
 			full: [{
 				type: 'gallery',

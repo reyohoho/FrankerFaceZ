@@ -5,6 +5,7 @@
 // ============================================================================
 
 import Module from 'utilities/module';
+import { preserveChatInputScroll } from 'utilities/chat-input-scroll';
 import { findReactFragment } from 'utilities/dom';
 
 import { SourcedSet, getTwitchEmoteSrcSet } from 'utilities/object';
@@ -253,6 +254,7 @@ export default class Input extends Module {
 	}
 
 	async onEnable() {
+		document.addEventListener('pointerdown', preserveChatInputScroll, true);
 		this.chat.context.on('changed:chat.hype.display-input', () => this.ChatInput.forceUpdate());
 		this.chat.context.on('changed:chat.actions.room', () => this.ChatInput.forceUpdate());
 		this.chat.context.on('changed:chat.actions.room-above', () => this.ChatInput.forceUpdate());
@@ -796,28 +798,29 @@ export default class Input extends Module {
 			return;
 
 		inst._ffz_override = true;
-		inst.oldCommands = inst.getCommands;
-		inst.oldMatches = inst.getMatches;
-		inst.oldReplacement = inst.determineReplacement;
-
-		const t = this;
+		const t = this,
+			oldCommands = inst.getCommands,
+			createElement = this.site.getReact()?.createElement;
 
 		inst.getMatches = function(input, unknown, index) {
+			if ( index !== 0 || ! input || ! t.chat.CommandPrefixes.includes(input[0]) )
+				return null;
+
 			try {
-				return index === 0 && t.chat.CommandPrefixes.includes(input[0])
-					? inst.getCommands(input) : null;
+				return inst.getCommands(input);
 
 			} catch(err) {
 				t.log.error('Error getting matches from command handler.', err);
-				return inst.oldCommands(input, unknown, index);
+				return null;
 			}
 		}
 
 		inst.getCommands = function(input) { try {
-			const commands = inst.props.getCommands(inst.props.permissionLevel, {
+			const native = inst.props.getCommands(inst.props.permissionLevel, {
 				isEditor: inst.props.isCurrentUserEditor,
 				hasPermissions: inst.props.chatCommandPermissions
 			});
+			const commands = native ? [...native] : [];
 
 			// Get the parent-input so we can do stuff.
 			const parent = t.fine.searchParent(inst,
@@ -839,7 +842,7 @@ export default class Input extends Module {
 
 			t.emit('chat:get-tab-commands', event);
 
-			if ( ! commands || ! commands.length )
+			if ( ! commands.length )
 				return null;
 
 			// Trim off the starting /
@@ -850,23 +853,31 @@ export default class Input extends Module {
 				.filter(cmd => prefix === (cmd.prefix ?? '/') && inst.doesCommandMatchTerm(cmd, i))
 				.sort(inst.sortCommands);
 
+			if ( sorted.some(cmd => cmd.runOnEnter && cmd.name.toLowerCase() === i.toLowerCase()) )
+				return null;
+
 			const out = [];
 			for(const cmd of sorted) {
-				const arg = cmd.commandArgs?.[0];
-				let selection;
-				if ( arg?.isRequired )
-					selection = `[${arg.name}]`;
-
-				out.push({
-					current: input,
-					replacement: inst.determineReplacement(cmd),
-					description: cmd.description,
-					element: inst.renderCommandSuggestion(cmd, i),
-					group: cmd.ffz_group ?
+				// Twitch now offers several forms per command, each with its own words and arguments.
+				const forms = inst.formsOf ? inst.formsOf(cmd) : [cmd],
+					group = cmd.ffz_group ?
 						(Array.isArray(cmd.ffz_group) ? t.i18n.t(...cmd.ffz_group) : cmd.ffz_group)
-						: (inst.determineGroup(cmd) || 'twitch'),
-					selection
-				});
+						: (inst.determineGroup(cmd) || 'twitch');
+
+				for(const form of forms) {
+					const arg = form.commandArgs?.[0],
+						replacement = inst.determineReplacement(cmd, form);
+
+					out.push({
+						type: 'command',
+						current: input,
+						replacement: prefix !== '/' && replacement.startsWith('/') ? prefix + replacement.slice(1) : replacement,
+						description: form.description,
+						element: renderCommand(cmd, form, i),
+						group,
+						selection: arg?.isRequired ? `[${arg.name}]` : undefined
+					});
+				}
 			}
 
 			// If we're working with a non-/ prefix, and have no items,
@@ -876,37 +887,31 @@ export default class Input extends Module {
 			return out;
 
 		} catch(err) {
-			console.error(err);
-			return inst.oldCommands(input);
+			t.log.error('Error building command suggestions.', err);
+			return input.startsWith('/') ? oldCommands.call(inst, input) : null;
 		} }
 
-		inst.determineReplacement = function(cmd) {
-			const out = inst.oldReplacement(cmd);
-			if ( (cmd.prefix ?? '/') !== '/' && out.startsWith('/') )
-				return cmd.prefix + out.slice(1);
-			return out;
-		}
+		// Leave Twitch's renderer and replacement method intact for the native fallback.
+		function renderCommand(cmd, form, input) {
+			if ( ! createElement )
+				return inst.formsOf ? inst.renderCommandSuggestion(cmd, form, input) : inst.renderCommandSuggestion(cmd, input);
 
-		const React = this.site.getReact(),
-			createElement = React?.createElement;
+			const args = Array.isArray(form.commandArgs) && form.commandArgs.map(arg => (
+				<div key={arg.name} class={`tw-mg-r-05${arg.isRequired ? '' : ' tw-c-text-alt'}`}>[{arg.name}]</div>
+			));
 
-		if ( createElement )
-			inst.renderCommandSuggestion = function(cmd, input) {
-				const args = Array.isArray(cmd?.commandArgs)
-					? cmd.commandArgs.map(arg => (<div class={`tw-mg-r-05${arg.isRequired ? '' : ' tw-c-text-alt'}`}>[{arg.name}]</div>))
-					: null;
-
-				return (<div class="tw-pd-05">
-					<div class="tw-flex">
-						<div class="tw-mg-r-05">
-							<span>{ cmd.prefix ?? '/' }</span>
-							<span class="tw-semibold">{ cmd.name }</span>
-						</div>
-						{args}
+			return (<div class="tw-pd-05">
+				<div class="tw-flex">
+					<div class="tw-mg-r-05">
+						<span>{ cmd.prefix ?? '/' }</span>
+						<span class="tw-semibold">{ cmd.name }</span>
 					</div>
-					<p class="tw-c-text-alt-2 ffz-font-size-7">{ cmd.description }</p>
-				</div>);
-			}
+					{form.words && <div class="tw-mg-r-05">{form.words}</div>}
+					{args}
+				</div>
+				<p class="tw-c-text-alt-2 ffz-font-size-7">{ form.description }</p>
+			</div>);
+		}
 	}
 
 
