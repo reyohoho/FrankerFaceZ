@@ -12,7 +12,7 @@
 					</h3>
 				</div>
 				<p class="tw-mg-b-05">
-					{{ t('home.rte.migration.message', 'ReYohoho Twitch Extension теперь работает на основе FrankerFaceZ. Из-за лицензионных проблем с BetterTTV пришлось переехать на новую платформу.') }}
+					{{ t('home.rte.migration.message', 'RTE-FFZ — версия ReYohoho Twitch Emotes на базе FrankerFaceZ. Из-за лицензионных проблем с BetterTTV пришлось переехать на новую платформу.') }}
 				</p>
 				<p class="tw-mg-b-05">
 					{{ t('home.rte.migration.settings', 'Почти все настройки, которые были в оригинальном RTE, доступны и в этой версии, но некоторые из них придётся настроить заново.') }}
@@ -39,7 +39,7 @@
 
 			<section class="ffz--rte-info tw-pd-t-1 tw-border-t tw-mg-t-1">
 				<h3 class="tw-pd-b-05 ffz-font-size-3">
-					{{ t('home.rte.title', 'ReYohoho Twitch Extension') }}
+					{{ t('home.rte.title', 'ReYohoho Twitch Emotes (FFZ)') }}
 				</h3>
 
 				<div class="ffz--rte-subscription tw-pd-1 tw-c-background-base tw-border-radius-medium tw-mg-b-1">

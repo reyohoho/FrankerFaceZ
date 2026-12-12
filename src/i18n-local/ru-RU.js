@@ -22,6 +22,7 @@
 // ============================================================================
 
 export default {
+	'rte.changelog.51402.name': 'Новое название версии Nightly — ReYohoho Twitch Emotes (FFZ). Настройки сохранены. За выбор 1080p и 1440p отвечает отдельное расширение ReYohoho Twitch Quality.',
 	'rte.changelog.5140.commands': 'При вводе / снова открывается список команд. Для команд с несколькими вариантами показаны аргументы каждого из них.',
 	'rte.changelog.5140.scroll': 'При клике по верхним строкам длинного сообщения поле ввода сохраняет прокрутку.',
 	'rte.changelog.5140.overlay': 'Смайлы 7TV с наложением больше не прикрепляются через текст, даже когда сообщение разбито на части.',
@@ -108,7 +109,7 @@ export default {
 	'addon.reyohoho-chat-commands.commands.party.description':
 		'Использование: «/party [on|off]» — включить party-фильтр на странице',
 	'addon.reyohoho-chat-commands.commands.rte.description':
-		'Использование: «/rte» — ReYohoho Twitch Extension!',
+		'Использование: «/rte» — ReYohoho Twitch Emotes (FFZ)!',
 	'addon.reyohoho-chat-commands.commands.b.description':
 		'Использование: «/b <логин> [причина]» — сокращение от /ban',
 	'addon.reyohoho-chat-commands.commands.u.description':
@@ -158,7 +159,7 @@ export default {
 		'Использование: {command} <логин>',
 	'addon.reyohoho-chat-commands.message.lurk': '/me кродётся',
 	'addon.reyohoho-chat-commands.message.rte':
-		'ReYohoho Twitch Extension! reyohohoNice',
+		'ReYohoho Twitch Emotes (FFZ)! reyohohoNice',
 
 	// ─── reyohoho-emote-actions ────────────────────────────────────────────
 	'setting.entry.addon.reyohoho-emote-actions.mmb_open_page':
