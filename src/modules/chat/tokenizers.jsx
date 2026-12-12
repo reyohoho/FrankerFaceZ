@@ -2007,6 +2007,9 @@ export const AddonEmotes = {
 			if ( text.length > 1 || (text.length === 1 && text[0] !== '') ) {
 				const t = {type: 'text', text: text.join(' ')};
 				out.push(t);
+				// A later text token can start with a zero-width emote. Don't attach it across this text.
+				if ( t.text.trim().length )
+					last_token = t;
 			}
 		}
 

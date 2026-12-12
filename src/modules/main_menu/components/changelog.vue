@@ -25,11 +25,12 @@
 
 		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
 			<h4 class="ffz-font-size-4 tw-mg-b-05">
-				RTE-FFZ 5.1.40.0 · 13.12.2026
+				RTE-FFZ 5.1.40.1 · 13.12.2026
 			</h4>
 			<ul>
 				<li>{{ t('rte.changelog.5140.commands', 'Typing / opens command suggestions again. Commands with several forms now show each variant and its arguments.') }}</li>
 				<li>{{ t('rte.changelog.5140.scroll', 'Clicking near the top of a long chat draft keeps the text in view.') }}</li>
+				<li>{{ t('rte.changelog.5140.overlay', '7TV overlays no longer attach across words when chat text is split into parts.') }}</li>
 				<li>{{ t('rte.changelog.5140.kappa', 'Image previews for kappalol.com links now load through the RTE proxy.') }}</li>
 			</ul>
 		</section>
