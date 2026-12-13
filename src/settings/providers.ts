@@ -623,7 +623,6 @@ export class LocalStorageProvider extends SettingsProvider {
 			return;
 		}
 
-		this._cached.set(key, value);
 		try {
 			localStorage.setItem(this.prefix + key, JSON.stringify(value));
 		} catch(err) {
@@ -636,6 +635,8 @@ export class LocalStorageProvider extends SettingsProvider {
 			throw err;
 		}
 
+		// If storage rejects the write, the next edit must still see the last saved value.
+		this._cached.set(key, value);
 		this.broadcast({type: 'set', key});
 		this.emit('set', key, value, false);
 	}

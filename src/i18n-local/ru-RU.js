@@ -320,6 +320,7 @@ export default {
 	'addon.reyohoho-tweaks.favorites.submit': 'Добавить',
 	'addon.reyohoho-tweaks.favorites.delete': 'Удалить',
 	'addon.reyohoho-tweaks.favorites.invalid': 'Проверьте логин или ссылку на канал.',
+	'addon.reyohoho-tweaks.favorites.save-error': 'Не удалось сохранить избранное. Повторите попытку.',
 	'addon.reyohoho-tweaks.favorites.duplicate': 'Этот канал уже в избранном.',
 	'setting.entry.addon.reyohoho-tweaks.sidebar.nasral-2026': 'NASRAL 2026',
 	'setting.entry.addon.reyohoho-tweaks.sidebar.nasral-2026.description': 'Показывать участников NASRAL 2026 в боковой панели. Включите настройку, чтобы вернуть скрытый список.',
