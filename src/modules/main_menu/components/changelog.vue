@@ -25,6 +25,16 @@
 
 		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
 			<h4 class="ffz-font-size-4 tw-mg-b-05">
+				RTE-FFZ 5.1.40.4 · 14.12.2026
+			</h4>
+			<ul>
+				<li>{{ t('rte.changelog.51404.favorites', 'Enable Favorites in ReYohoho Tweaks → Sidebar for Twitch, VK Live, Kick, GoodGame and W.TV. Add a login or link, or use the star next to Follow on Twitch.') }}</li>
+				<li>{{ t('rte.changelog.51404.preview', 'Hover over a Twitch channel or use the keyboard to preview its stream, including on cards with the Knock button. You can enable muted video in settings.') }}</li>
+			</ul>
+		</section>
+
+		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
+			<h4 class="ffz-font-size-4 tw-mg-b-05">
 				RTE-FFZ 5.1.40.3 · 13.12.2026
 			</h4>
 			<p>{{ t('rte.changelog.51403.subscription', 'The settings home page shows your RTE subscription status and end date.') }}</p>

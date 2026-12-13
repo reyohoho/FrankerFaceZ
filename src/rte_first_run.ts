@@ -323,6 +323,12 @@ function collectMigrations(): Map<string, unknown> {
 			out.set('chat.rich.all-links', legacy.linkPreview);
 		}
 
+		if (typeof legacy.sidebarPreview === 'boolean')
+			out.set('addon.reyohoho-tweaks.sidebar.preview', legacy.sidebarPreview);
+
+		if (typeof legacy.sidebarPreviewVideo === 'boolean')
+			out.set('addon.reyohoho-tweaks.sidebar.preview-video', legacy.sidebarPreviewVideo);
+
 		if (typeof legacy.friendsEnabled === 'boolean')
 			out.set('addon.reyohoho-friends.enabled', legacy.friendsEnabled);
 
