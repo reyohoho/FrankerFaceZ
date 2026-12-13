@@ -63,20 +63,10 @@
 					</div>
 
 					<div v-else-if="rteSubState === 'active'">
-						<div class="tw-flex tw-align-items-center tw-mg-b-05" style="gap: 0.5rem;">
-							<span class="tw-pill tw-pill--brand">
-								{{ t('home.rte.sub.tier', 'Tier {tier}', { tier: rteSubData.tier }) }}
-							</span>
-							<span class="tw-c-text-success tw-semibold">
-								{{ t('home.rte.sub.active', 'Активна') }}
-							</span>
-						</div>
-						<p v-if="rteSubData.current_period_end" class="tw-c-text-alt">
-							<strong>{{ t('home.rte.sub.until', 'Действительна до:') }}</strong>
-							{{ formatRteDate(rteSubData.current_period_end) }}
-						</p>
-						<p v-if="rteUserId" class="tw-c-text-alt">
-							<strong>Twitch ID:</strong> {{ rteUserId }}
+						<p class="tw-c-text-success tw-semibold">
+							{{ rteSubEnd
+								? t('home.rte.sub.activeUntil', 'Active until {date}', {date: tDate(rteSubEnd, 'long')})
+								: t('home.rte.sub.active', 'Активна') }}
 						</p>
 						<div class="tw-flex tw-mg-t-1 tw-flex-wrap" style="gap: 0.5rem;">
 							<button class="tw-button" @click="fetchRteSubscription(true)">
@@ -105,10 +95,6 @@
 							<li>{{ t('home.rte.sub.benefits.badge', 'Кастомный бейдж в чате (видна другим пользователям расширения).') }}</li>
 							<li>{{ t('home.rte.sub.benefits.rewind', 'Перемотка live-стрима через запись VOD.') }}</li>
 						</ul>
-						<p v-if="rteUserId" class="tw-c-text-alt tw-mg-t-05">
-							<strong>{{ t('home.rte.sub.yourId', 'Ваш Twitch ID:') }}</strong>
-							{{ rteUserId }}
-						</p>
 						<div class="tw-flex tw-mg-t-1 tw-flex-wrap" style="gap: 0.5rem;">
 							<a
 								class="tw-button tw-button--primary"
@@ -382,8 +368,7 @@ export default {
 			//not_extension: ! EXTENSION
 
 			rteSubState: 'loading',
-			rteSubData: {},
-			rteUserId: null,
+			rteSubEnd: null,
 			rteGithubRepos: RTE_GITHUB_REPOS,
 
 			showMigrationNotice: false
@@ -510,16 +495,6 @@ export default {
 			}
 		},
 
-		formatRteDate(value) {
-			if ( ! value )
-				return '';
-			try {
-				return new Date(value).toLocaleDateString();
-			} catch ( err ) {
-				return String(value);
-			}
-		},
-
 		getRteProxyBase() {
 			const ffz = this.context.getFFZ(),
 				proxy = ffz.resolve('addon.reyohoho-emotes-proxy');
@@ -534,23 +509,20 @@ export default {
 				site = ffz.resolve('site'),
 				user = site?.getUser?.();
 
-			this.rteUserId = user?.id || null;
+			this.rteSubEnd = null;
 
 			if ( ! user?.id ) {
 				this.rteSubState = 'no-user';
-				this.rteSubData = {};
 				return;
 			}
 
 			const proxyBase = this.getRteProxyBase();
 			if ( ! proxyBase ) {
 				this.rteSubState = 'error';
-				this.rteSubData = {};
 				return;
 			}
 
 			this.rteSubState = 'loading';
-			this.rteSubData = {};
 
 			try {
 				const url = `${proxyBase}/api/subscription/check/${encodeURIComponent(user.id)}`,
@@ -562,19 +534,20 @@ export default {
 				}
 
 				const data = await resp.json();
-				this.rteSubData = data || {};
-
-				if ( data?.error )
+				if ( data?.error || typeof data?.has_subscription !== 'boolean' )
 					this.rteSubState = 'error';
-				else if ( data?.has_subscription )
+				else if ( data.has_subscription ) {
+					const end = new Date(data.current_period_end);
+					if ( data.current_period_end && Number.isFinite(end.getTime()) )
+						this.rteSubEnd = end;
+
 					this.rteSubState = 'active';
-				else
+				} else
 					this.rteSubState = 'inactive';
 			} catch ( err ) {
 				const ffz2 = this.context.getFFZ();
 				ffz2?.log?.warn?.('[home] subscription check failed:', err);
 				this.rteSubState = 'error';
-				this.rteSubData = {};
 			}
 		}
 	}

@@ -22,6 +22,7 @@
 // ============================================================================
 
 export default {
+	'rte.changelog.51403.subscription': 'На главной странице настроек видны статус подписки RTE и дата её окончания.',
 	'rte.changelog.51402.name': 'Новое название версии Nightly — ReYohoho Twitch Emotes (FFZ). Настройки сохранены. За выбор 1080p и 1440p отвечает отдельное расширение ReYohoho Twitch Quality.',
 	'rte.changelog.5140.commands': 'При вводе / снова открывается список команд. Для команд с несколькими вариантами показаны аргументы каждого из них.',
 	'rte.changelog.5140.scroll': 'При клике по верхним строкам длинного сообщения поле ввода сохраняет прокрутку.',
@@ -237,6 +238,7 @@ export default {
 	'addon.reyohoho-live-rewind.subscribersOnly': 'Доступно только подписчикам RTE.',
 	'addon.reyohoho-live-rewind.subscribeLink': 'Оформить подписку',
 	'addon.reyohoho-live-rewind.vod-chat': 'Чат записи',
+	'home.rte.sub.activeUntil': 'Активна до {date}',
 	'home.rte.sub.benefits.rewind': 'Перемотка live-стрима через запись VOD.',
 
 	// ─── reyohoho-tweaks ───────────────────────────────────────────────────

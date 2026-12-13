@@ -25,6 +25,13 @@
 
 		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
 			<h4 class="ffz-font-size-4 tw-mg-b-05">
+				RTE-FFZ 5.1.40.3 · 13.12.2026
+			</h4>
+			<p>{{ t('rte.changelog.51403.subscription', 'The settings home page shows your RTE subscription status and end date.') }}</p>
+		</section>
+
+		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
+			<h4 class="ffz-font-size-4 tw-mg-b-05">
 				RTE-FFZ 5.1.40.2 · 13.12.2026
 			</h4>
 			<p>{{ t('rte.changelog.51402.name', 'The Nightly extension is now called ReYohoho Twitch Emotes (FFZ). Your settings are unchanged. ReYohoho Twitch Quality is a separate extension for 1080p and 1440p.') }}</p>
