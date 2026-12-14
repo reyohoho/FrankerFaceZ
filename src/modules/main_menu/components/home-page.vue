@@ -42,6 +42,27 @@
 					{{ t('home.rte.title', 'ReYohoho Twitch Emotes (FFZ)') }}
 				</h3>
 
+				<div v-if="winterBadges" class="tw-pd-1 tw-c-background-base tw-border-radius-medium tw-mg-b-1">
+					<h4 class="tw-pd-b-05 ffz-font-size-4">
+						{{ t('home.rte.winter.title', 'Holiday RTE badge') }}
+					</h4>
+					<div class="ffz--rte-winter" role="group" :aria-label="t('home.rte.winter.title', 'Holiday RTE badge')">
+						<button
+							v-for="option of winterBadges.options"
+							:key="option.id"
+							type="button"
+							:aria-pressed="winterBadges.id === option.id ? 'true' : 'false'"
+							@click="chooseWinterBadge(option.id)"
+						>
+							<img :src="option.url" alt="" width="36" height="36">
+							{{ winterNames[option.id] }}
+						</button>
+					</div>
+					<p class="tw-mg-t-05 tw-c-text-alt">
+						{{ t('home.rte.winter.note', 'Only you see this change to default badges. Regular badges return on January 15 (Moscow time).') }}
+					</p>
+				</div>
+
 				<div class="ffz--rte-subscription tw-pd-1 tw-c-background-base tw-border-radius-medium tw-mg-b-1">
 					<h4 class="tw-pd-b-05 ffz-font-size-4">
 						{{ t('home.rte.sub.title', 'Подписка RTE') }}
@@ -354,6 +375,8 @@ const RTE_GITHUB_REPOS = [
 const RTE_PROXY_FALLBACK = 'https://ext.rte.net.ru:8443';
 
 const RTE_MIGRATION_NOTICE_KEY = 'rte-migration-notice-seen';
+const RTE_PROXY = 'addon.reyohoho-emotes-proxy';
+const WINTER_EVENTS = [`${RTE_PROXY}:enabled`, `${RTE_PROXY}:disabled`, `${RTE_PROXY}:winter-badge`];
 
 export default {
 	props: ['item', 'context'],
@@ -369,6 +392,7 @@ export default {
 
 			rteSubState: 'loading',
 			rteSubEnd: null,
+			winterBadges: null,
 			rteGithubRepos: RTE_GITHUB_REPOS,
 
 			showMigrationNotice: false
@@ -383,6 +407,9 @@ export default {
 		const ffz = this.context.getFFZ();
 		ffz.on('main_menu:update-unseen', this.updateUnseen, this);
 		ffz.on('addons:data-loaded', this.updateAddons, this);
+		for (const event of WINTER_EVENTS)
+			ffz.on(event, this.updateWinterBadges, this);
+		this.updateWinterBadges();
 
 		this.checkMigrationNotice();
 
@@ -395,6 +422,8 @@ export default {
 		const ffz = this.context.getFFZ();
 		ffz.off('main_menu:update-unseen', this.updateUnseen, this);
 		ffz.off('addons:data-loaded', this.updateAddons, this);
+		for (const event of WINTER_EVENTS)
+			ffz.off(event, this.updateWinterBadges, this);
 	},
 
 	/*mounted() {
@@ -409,7 +438,26 @@ export default {
 			}));
 	},*/
 
+	computed: {
+		winterNames() {
+			return {
+				frost: this.t('home.rte.winter.frost', 'Frost'),
+				aurora: this.t('home.rte.winter.aurora', 'Aurora'),
+				candy: this.t('home.rte.winter.candy', 'Candy'),
+				classic: this.t('home.rte.winter.classic', 'Classic')
+			};
+		}
+	},
+
 	methods: {
+		updateWinterBadges() {
+			this.winterBadges = this.context.getFFZ().resolve(RTE_PROXY)?.getWinterBadges?.() ?? null;
+		},
+
+		chooseWinterBadge(id) {
+			this.context.getFFZ().resolve(RTE_PROXY)?.chooseWinterBadge?.(id);
+		},
+
 		updateUnseen() {
 			this.unseen = this.item.getUnseen();
 		},
@@ -497,7 +545,7 @@ export default {
 
 		getRteProxyBase() {
 			const ffz = this.context.getFFZ(),
-				proxy = ffz.resolve('addon.reyohoho-emotes-proxy');
+				proxy = ffz.resolve(RTE_PROXY);
 			return proxy?._proxyBase || RTE_PROXY_FALLBACK;
 		},
 

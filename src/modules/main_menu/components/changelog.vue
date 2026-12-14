@@ -25,6 +25,13 @@
 
 		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
 			<h4 class="ffz-font-size-4 tw-mg-b-05">
+				RTE-FFZ 5.1.40.5 · 14.12.2026
+			</h4>
+			<p>{{ t('rte.changelog.51405.winter', 'Choose one of three holiday trees or the classic RTE badge on the settings home page until January 15. Only you see your selection.') }}</p>
+		</section>
+
+		<section v-if="! addons && ! addon" class="tw-mg-b-2 tw-pd-1 tw-c-background-alt-2 tw-border-radius-medium">
+			<h4 class="ffz-font-size-4 tw-mg-b-05">
 				RTE-FFZ 5.1.40.4 · 14.12.2026
 			</h4>
 			<ul>

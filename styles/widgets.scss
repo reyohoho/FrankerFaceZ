@@ -344,6 +344,34 @@ textarea.ffz-input {
 	}
 
 	.ffz--rte-info {
+		.ffz--rte-winter {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+			gap: 8px;
+
+			button {
+				display: grid;
+				justify-items: center;
+				gap: 6px;
+				padding: 8px 2px;
+				border: 1px solid var(--color-border-base, #808080);
+				border-radius: 6px;
+				color: inherit;
+				cursor: pointer;
+				font-size: 13px;
+
+				&:hover, &:focus-visible { border-color: #a970ff; }
+				&[aria-pressed="true"] {
+					background: rgba(145, 71, 255, .15);
+					border-color: #a970ff;
+					box-shadow: inset 0 0 0 1px #a970ff;
+					font-weight: 600;
+				}
+			}
+
+			img { width: 36px; height: 36px; object-fit: contain; }
+		}
+
 		.ffz--rte-links__list {
 			list-style: none;
 			margin: 0;

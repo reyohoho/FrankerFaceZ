@@ -241,6 +241,13 @@ export default {
 	'addon.reyohoho-live-rewind.subscribeLink': 'Оформить подписку',
 	'addon.reyohoho-live-rewind.vod-chat': 'Чат записи',
 	'home.rte.sub.activeUntil': 'Активна до {date}',
+	'home.rte.winter.title': 'Новогодний бейдж RTE',
+	'rte.changelog.51405.winter': 'До 15 января на главной странице настроек можно выбрать одну из трёх ёлок или стандартный бейдж RTE. Выбор виден только вам.',
+	'home.rte.winter.frost': 'Иней',
+	'home.rte.winter.aurora': 'Сияние',
+	'home.rte.winter.candy': 'Карамель',
+	'home.rte.winter.classic': 'Стандартный',
+	'home.rte.winter.note': 'Меняет только стандартные бейджи в вашем чате. 15 января в 00:00 МСК вернётся обычный бейдж.',
 	'home.rte.sub.benefits.rewind': 'Перемотка live-стрима через запись VOD.',
 
 	// ─── reyohoho-tweaks ───────────────────────────────────────────────────
